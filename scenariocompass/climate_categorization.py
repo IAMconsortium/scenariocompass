@@ -136,10 +136,9 @@ def _compute_diagnostics(df: IamDataFrame) -> pd.DataFrame | None:
 
     Returns None (and logs a warning) if required meta columns are missing.
     """
-    missing_meta_columns = [
+    if missing_meta_columns := [
         col for col in REQUIRED_META_COLUMNS if col not in df.meta.columns
-    ]
-    if missing_meta_columns:
+    ]:
         logger.warning(
             "Missing required meta columns for all scenarios:"
             "\n - " + "\n - ".join(missing_meta_columns)
