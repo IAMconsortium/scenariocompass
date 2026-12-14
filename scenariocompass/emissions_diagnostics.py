@@ -12,14 +12,14 @@ class EmissionsDiagnostics(Processor):
     """Diagnostics for emissions indicators."""
 
     prefix: str = "Emissions Diagnostics"
-    input_data: dict[str, list[str]] = dict(
-        variable=[
+    input_data: dict[str, list[str]] = {
+        "variable": [
             "Emissions|CO2",
             "Emissions|Kyoto Gases",
             "Carbon Capture|Geological Storage",
         ],
-        region=["World"],
-    )
+        "region": ["World"],
+    }
     output_meta: list[str] = [
         "Emissions Diagnostics|Cumulative CO2 [2020-2100, Gt CO2]",
         "Emissions Diagnostics|Cumulative Kyoto Gases [2020-2100, Gt CO2e]",
