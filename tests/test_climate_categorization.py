@@ -15,8 +15,8 @@ def compute_meta_indicators(df):
         v = "Climate Assessment|Surface Temperature (GSAT)|" + suffix
 
         for indicator, method_args in [
-            ("Peak Warming", dict(method="max")),
-            ("Warming in 2100", dict(year=2100)),
+            ("Peak Warming", {"method": "max"}),
+            ("Warming in 2100", {"year": 2100}),
         ]:
             df.set_meta_from_data(
                 name=f"Climate Assessment|{indicator}|" + suffix,

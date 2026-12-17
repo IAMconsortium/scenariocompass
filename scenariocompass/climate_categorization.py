@@ -90,6 +90,7 @@ class ClimateCategorization(Processor):
     def apply(self, df: IamDataFrame) -> IamDataFrame:
         """Apply the climate categorization to the scenarios."""
         df = self.reset_apply(df)
+        logger.info(f"Applying climate categorization (`{self.category_name}`)")
 
         meta = _compute_diagnostics(df)
         if meta is None:
@@ -125,7 +126,10 @@ class ClimateCategorization(Processor):
         ]
 
         if reset_cols:
-            logger.info(f"Resetting {len(reset_cols)} climate category indicators")
+            n = len(reset_cols)
+            logger.info(
+                f"Resetting {n} climate category indicators (`{self.category_name}`)"
+            )
             df.meta.drop(reset_cols, axis=1, inplace=True)
 
         return df
@@ -136,10 +140,9 @@ def _compute_diagnostics(df: IamDataFrame) -> pd.DataFrame | None:
 
     Returns None (and logs a warning) if required meta columns are missing.
     """
-    missing_meta_columns = [
+    if missing_meta_columns := [
         col for col in REQUIRED_META_COLUMNS if col not in df.meta.columns
-    ]
-    if missing_meta_columns:
+    ]:
         logger.warning(
             "Missing required meta columns for all scenarios:"
             "\n - " + "\n - ".join(missing_meta_columns)

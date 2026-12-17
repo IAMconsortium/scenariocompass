@@ -97,7 +97,7 @@ This package and related tools build on the work by the
 
 The Scenario Compass Initiative is grateful for the generous support from the
 `Bezos Earth Fund <https://www.bezosearthfund.org>`_ and the `FUTURA project`_ funded by
-the European Commission..
+the European Commission.
 
 This package is developed and maintained by the |ScSe team|. It is released under the
 `MIT License`_.

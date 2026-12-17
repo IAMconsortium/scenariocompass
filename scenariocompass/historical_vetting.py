@@ -32,12 +32,12 @@ class HistoricalVetting(GroupedValidator):
 
         # check that required variables exist
         required_variables = list(
-            set(
+            {
                 variable
                 for validator in self.validators
                 for criteria in validator.criteria_items
                 for variable in criteria.variable
-            )
+            }
         )
         missing_data = df.require_data(
             variable=required_variables,
@@ -75,7 +75,7 @@ class HistoricalVetting(GroupedValidator):
         ]
 
         failed_vetting = vetting_result.apply(
-            lambda x: any([i == "failed" for i in x]), axis=1
+            lambda x: any(i == "failed" for i in x), axis=1
         )
         df.set_meta(
             name=self.vetting_indicator,
