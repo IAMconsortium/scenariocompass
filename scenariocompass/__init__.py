@@ -1,5 +1,6 @@
 import logging
 import sys
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
 import yaml
@@ -12,6 +13,11 @@ from scenariocompass.flagging import (  # noqa
     SustainabilityValidator,
 )
 from scenariocompass.historical_vetting import HistoricalVetting  # noqa
+
+try:
+    __version__ = version("scenariocompass")
+except PackageNotFoundError:  # running from a source tree that is not installed
+    __version__ = "0.0.0"
 
 here = Path(__file__).parent
 
